@@ -43,8 +43,8 @@
   <circle cx="62" cy="219" r="6" fill="#3572A5"/>
   <text x="76" y="224" class="lang">Python</text>
   <rect x="180" y="213" width="220" height="12" rx="6" fill="#21262D"/>
-  <rect x="180" y="213" width="10.5" height="12" rx="6" fill="#3572A5"/>
-  <text x="540" y="224" class="meta" text-anchor="end">2 proj · 25 files</text>
+  <rect x="180" y="213" width="15.7" height="12" rx="6" fill="#3572A5"/>
+  <text x="540" y="224" class="meta" text-anchor="end">3 proj · 34 files</text>
   <text x="20" y="254" class="rank">#7</text>
   <circle cx="62" cy="249" r="6" fill="#4F5D95"/>
   <text x="76" y="254" class="lang">PHP</text>
