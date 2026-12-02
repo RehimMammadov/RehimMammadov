@@ -10,7 +10,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/hero-m-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Rahim Mammadov, Frontend and Full-Stack Engineer in Baku, Azerbaijan. Clean UI. Scalable systems. Continuous growth. Stack: React, Vue, TypeScript, Next.js. Focus: design systems, testing, performance. Status: open to opportunities.">
+  <img src="assets/hero-light.svg" width="100%" alt="Rahim Mammadov, Software Engineer from Baku, Azerbaijan. Clean UI. Scalable systems. Continuous growth. Stack: React, Vue, TypeScript, Next.js. Focus: design systems, testing, performance. Status: open to opportunities.">
 </picture>
 
 <p>
