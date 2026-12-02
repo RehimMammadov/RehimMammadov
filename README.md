@@ -6,17 +6,15 @@
 -->
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-m-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/hero-m-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Rahim Mammadov, Software Engineer from Baku, Azerbaijan. Clean UI. Scalable systems. Continuous growth. Stack: Nextjs, NestJS/Spring, Docker + Kubernetes. Focus: design systems, testing, performance. Status: open to opportunities.">
+  <img src="assets/hero-light.svg" width="100%" alt="Rahim Mammadov, Software Engineer from Baku, Azerbaijan. Clean UI. Scalable systems. Continuous growth. Stack: Next.js, NestJS, Docker and Kubernetes, AWS. Focus: design systems, testing, performance. Status: open to opportunities.">
 </picture>
 
 <p>
-  <a href="mailto:rehim.m04@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-email-light.svg"><img src="assets/btn-email-light.svg" height="40" alt="Email"></picture></a>
-  <a href="https://www.linkedin.com/in/rahim-mammadov-a79991269/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-linkedin-light.svg"><img src="assets/btn-linkedin-light.svg" height="40" alt="LinkedIn"></picture></a>
-  <a href="https://rahimmammadov.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-portfolio-light.svg"><img src="assets/btn-portfolio-light.svg" height="40" alt="Portfolio"></picture></a>
+  <a href="mailto:rehim.m04@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-email-light.svg"><img src="assets/btn-email-light.svg" height="36" alt="Email"></picture></a>
+  <a href="https://www.linkedin.com/in/rahim-mammadov-a79991269/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-linkedin-light.svg"><img src="assets/btn-linkedin-light.svg" height="36" alt="LinkedIn"></picture></a>
+  <a href="https://rahimmammadov.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-portfolio-light.svg"><img src="assets/btn-portfolio-light.svg" height="36" alt="Portfolio"></picture></a>
 </p>
 
 I build customer-facing web products end to end. Most recently that meant the policy, claims, authentication and payment flows of an enterprise insurance platform at **Qala Insurance**: React and Vue on the front, PHP and Laravel behind. I care about interfaces that are clean, accessible and fast, and about the tests and pipelines that keep them that way.
@@ -27,16 +25,12 @@ I build customer-facing web products end to end. Most recently that meant the po
 <br>
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/section-experience-m-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/section-experience-m-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/section-experience-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/section-experience-light.svg">
   <img src="assets/section-experience-light.svg" width="100%" alt="01 · Experience">
 </picture>
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/timeline-m-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/timeline-m-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/timeline-light.svg">
   <img src="assets/timeline-light.svg" width="100%" alt="Career timeline. Qala Insurance, Frontend Developer, Nov 2025 to Jul 2026. Qala Life Insurance, Frontend Developer, Jul 2024 to Jul 2026. GoldenPay OJSC, Frontend Developer, Feb 2024 to May 2024. Bamper Az, Full-Stack Developer, Sep 2023 to Feb 2024.">
@@ -98,154 +92,169 @@ Early full-stack engineer at a startup, owning features end to end: from databas
 <br>
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/section-stack-m-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/section-stack-m-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/section-stack-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/section-stack-light.svg">
   <img src="assets/section-stack-light.svg" width="100%" alt="02 · Stack">
 </picture>
 
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-m-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/stack-m-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg">
-  <img src="assets/stack-light.svg" width="100%" alt="Core stack. Interface: React, Vue, TypeScript, Next.js. State: Zustand, Redux Toolkit, TanStack Query. Testing: Jest, Vitest, Testing Library, Playwright. Backend: PHP, Laravel, Django, NestJS. Delivery: GitHub Actions, Docker, Vercel.">
-</picture>
-
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/toolbox-m-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/toolbox-m-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/toolbox-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/toolbox-light.svg">
-  <img src="assets/toolbox-light.svg" width="100%" alt="Also in the toolbox">
-</picture>
-
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-frontend-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-frontend-light.svg"><img src="assets/tool-frontend-light.svg" height="36" alt="Frontend:"></picture>
-<img src="icons/js.svg" width="36" alt="JavaScript" title="JavaScript">
-<img src="icons/html.svg" width="36" alt="HTML" title="HTML">
-<img src="icons/css.svg" width="36" alt="CSS" title="CSS">
-<img src="icons/angular.svg" width="36" alt="Angular" title="Angular">
-<img src="icons/vite.svg" width="36" alt="Vite" title="Vite">
-<img src="icons/webpack.svg" width="36" alt="Webpack" title="Webpack">
-<img src="icons/babel.svg" width="36" alt="Babel" title="Babel">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-frontend-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-frontend-light.svg"><img src="assets/tool-frontend-light.svg" height="40" alt="Frontend:"></picture>
+<img src="icons/react.svg" width="40" alt="React" title="React">
+<img src="icons/vue.svg" width="40" alt="Vue" title="Vue">
+<img src="icons/ts.svg" width="40" alt="TypeScript" title="TypeScript">
+<img src="icons/nextjs.svg" width="40" alt="Next.js" title="Next.js">
+<img src="icons/js.svg" width="40" alt="JavaScript" title="JavaScript">
+<img src="icons/html.svg" width="40" alt="HTML" title="HTML">
+<img src="icons/css.svg" width="40" alt="CSS" title="CSS">
+<img src="icons/angular.svg" width="40" alt="Angular" title="Angular">
+<img src="icons/vite.svg" width="40" alt="Vite" title="Vite">
+<img src="icons/webpack.svg" width="40" alt="Webpack" title="Webpack">
+<img src="icons/babel.svg" width="40" alt="Babel" title="Babel">
 </p>
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-state-data-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-state-data-light.svg"><img src="assets/tool-state-data-light.svg" height="36" alt="State & data:"></picture>
-<img src="icons/apollo.svg" width="36" alt="Apollo" title="Apollo">
-<img src="icons/graphql.svg" width="36" alt="GraphQL" title="GraphQL">
-<img src="icons/axios.svg" width="36" alt="Axios" title="Axios">
-<img src="icons/reactrouter.svg" width="36" alt="React Router" title="React Router">
-<img src="icons/socketio.svg" width="36" alt="Socket.IO" title="Socket.IO">
-<img src="icons/rxjs.svg" width="36" alt="RxJS" title="RxJS">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-state-data-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-state-data-light.svg"><img src="assets/tool-state-data-light.svg" height="40" alt="State & data:"></picture>
+<img src="icons/zustand.svg" width="40" alt="Zustand" title="Zustand">
+<img src="icons/redux.svg" width="40" alt="Redux Toolkit" title="Redux Toolkit">
+<img src="icons/tanstack.svg" width="40" alt="TanStack Query" title="TanStack Query">
+<img src="icons/apollo.svg" width="40" alt="Apollo" title="Apollo">
+<img src="icons/graphql.svg" width="40" alt="GraphQL" title="GraphQL">
+<img src="icons/axios.svg" width="40" alt="Axios" title="Axios">
+<img src="icons/reactrouter.svg" width="40" alt="React Router" title="React Router">
+<img src="icons/socketio.svg" width="40" alt="Socket.IO" title="Socket.IO">
+<img src="icons/rxjs.svg" width="40" alt="RxJS" title="RxJS">
 </p>
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-styling-ui-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-styling-ui-light.svg"><img src="assets/tool-styling-ui-light.svg" height="36" alt="Styling & UI:"></picture>
-<img src="icons/tailwind.svg" width="36" alt="Tailwind CSS" title="Tailwind CSS">
-<img src="icons/sass.svg" width="36" alt="Sass" title="Sass">
-<img src="icons/styledcomponents.svg" width="36" alt="styled-components" title="styled-components">
-<img src="icons/emotion.svg" width="36" alt="Emotion" title="Emotion">
-<img src="icons/materialui.svg" width="36" alt="Material UI" title="Material UI">
-<img src="icons/bootstrap.svg" width="36" alt="Bootstrap" title="Bootstrap">
-<img src="icons/shadcn.svg" width="36" alt="shadcn/ui" title="shadcn/ui">
-<img src="icons/radix.svg" width="36" alt="Radix UI" title="Radix UI">
-<img src="icons/framer.svg" width="36" alt="Framer Motion" title="Framer Motion">
-<img src="icons/storybook.svg" width="36" alt="Storybook" title="Storybook">
-<img src="icons/chartjs.svg" width="36" alt="Chart.js" title="Chart.js">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-styling-ui-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-styling-ui-light.svg"><img src="assets/tool-styling-ui-light.svg" height="40" alt="Styling & UI:"></picture>
+<img src="icons/tailwind.svg" width="40" alt="Tailwind CSS" title="Tailwind CSS">
+<img src="icons/sass.svg" width="40" alt="Sass" title="Sass">
+<img src="icons/styledcomponents.svg" width="40" alt="styled-components" title="styled-components">
+<img src="icons/emotion.svg" width="40" alt="Emotion" title="Emotion">
+<img src="icons/materialui.svg" width="40" alt="Material UI" title="Material UI">
+<img src="icons/bootstrap.svg" width="40" alt="Bootstrap" title="Bootstrap">
+<img src="icons/shadcn.svg" width="40" alt="shadcn/ui" title="shadcn/ui">
+<img src="icons/radix.svg" width="40" alt="Radix UI" title="Radix UI">
+<img src="icons/framer.svg" width="40" alt="Framer Motion" title="Framer Motion">
+<img src="icons/storybook.svg" width="40" alt="Storybook" title="Storybook">
+<img src="icons/chartjs.svg" width="40" alt="Chart.js" title="Chart.js">
 </p>
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-testing-quality-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-testing-quality-light.svg"><img src="assets/tool-testing-quality-light.svg" height="36" alt="Testing & quality:"></picture>
-<img src="icons/cypress.svg" width="36" alt="Cypress" title="Cypress">
-<img src="icons/selenium.svg" width="36" alt="Selenium" title="Selenium">
-<img src="icons/lighthouse.svg" width="36" alt="Lighthouse" title="Lighthouse">
-<img src="icons/eslint.svg" width="36" alt="ESLint" title="ESLint">
-<img src="icons/prettier.svg" width="36" alt="Prettier" title="Prettier">
-<img src="icons/sentry.svg" width="36" alt="Sentry" title="Sentry">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-testing-quality-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-testing-quality-light.svg"><img src="assets/tool-testing-quality-light.svg" height="40" alt="Testing & quality:"></picture>
+<img src="icons/jest.svg" width="40" alt="Jest" title="Jest">
+<img src="icons/vitest.svg" width="40" alt="Vitest" title="Vitest">
+<img src="icons/testinglibrary.svg" width="40" alt="Testing Library" title="Testing Library">
+<img src="icons/playwright.svg" width="40" alt="Playwright" title="Playwright">
+<img src="icons/cypress.svg" width="40" alt="Cypress" title="Cypress">
+<img src="icons/selenium.svg" width="40" alt="Selenium" title="Selenium">
+<img src="icons/lighthouse.svg" width="40" alt="Lighthouse" title="Lighthouse">
+<img src="icons/eslint.svg" width="40" alt="ESLint" title="ESLint">
+<img src="icons/prettier.svg" width="40" alt="Prettier" title="Prettier">
+<img src="icons/sentry.svg" width="40" alt="Sentry" title="Sentry">
 </p>
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-backend-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-backend-light.svg"><img src="assets/tool-backend-light.svg" height="36" alt="Backend:"></picture>
-<img src="icons/nodejs.svg" width="36" alt="Node.js" title="Node.js">
-<img src="icons/express.svg" width="36" alt="Express" title="Express">
-<img src="icons/python.svg" width="36" alt="Python" title="Python">
-<img src="icons/java.svg" width="36" alt="Java" title="Java">
-<img src="icons/spring.svg" width="36" alt="Spring" title="Spring">
-<img src="icons/kafka.svg" width="36" alt="Kafka" title="Kafka">
-<img src="icons/rabbitmq.svg" width="36" alt="RabbitMQ" title="RabbitMQ">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-backend-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-backend-light.svg"><img src="assets/tool-backend-light.svg" height="40" alt="Backend:"></picture>
+<img src="icons/nestjs.svg" width="40" alt="NestJS" title="NestJS">
+<img src="icons/nodejs.svg" width="40" alt="Node.js" title="Node.js">
+<img src="icons/express.svg" width="40" alt="Express" title="Express">
+<img src="icons/php.svg" width="40" alt="PHP" title="PHP">
+<img src="icons/laravel.svg" width="40" alt="Laravel" title="Laravel">
+<img src="icons/python.svg" width="40" alt="Python" title="Python">
+<img src="icons/django.svg" width="40" alt="Django" title="Django">
+<img src="icons/java.svg" width="40" alt="Java" title="Java">
+<img src="icons/spring.svg" width="40" alt="Spring" title="Spring">
+<img src="icons/kafka.svg" width="40" alt="Kafka" title="Kafka">
+<img src="icons/rabbitmq.svg" width="40" alt="RabbitMQ" title="RabbitMQ">
 </p>
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-databases-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-databases-light.svg"><img src="assets/tool-databases-light.svg" height="36" alt="Databases:"></picture>
-<img src="icons/postgres.svg" width="36" alt="PostgreSQL" title="PostgreSQL">
-<img src="icons/mysql.svg" width="36" alt="MySQL" title="MySQL">
-<img src="icons/mongodb.svg" width="36" alt="MongoDB" title="MongoDB">
-<img src="icons/redis.svg" width="36" alt="Redis" title="Redis">
-<img src="icons/firebase.svg" width="36" alt="Firebase" title="Firebase">
-<img src="icons/supabase.svg" width="36" alt="Supabase" title="Supabase">
-<img src="icons/prisma.svg" width="36" alt="Prisma" title="Prisma">
-<img src="icons/sequelize.svg" width="36" alt="Sequelize" title="Sequelize">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-databases-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-databases-light.svg"><img src="assets/tool-databases-light.svg" height="40" alt="Databases:"></picture>
+<img src="icons/postgres.svg" width="40" alt="PostgreSQL" title="PostgreSQL">
+<img src="icons/mysql.svg" width="40" alt="MySQL" title="MySQL">
+<img src="icons/mongodb.svg" width="40" alt="MongoDB" title="MongoDB">
+<img src="icons/redis.svg" width="40" alt="Redis" title="Redis">
+<img src="icons/firebase.svg" width="40" alt="Firebase" title="Firebase">
+<img src="icons/supabase.svg" width="40" alt="Supabase" title="Supabase">
+<img src="icons/prisma.svg" width="40" alt="Prisma" title="Prisma">
+<img src="icons/sequelize.svg" width="40" alt="Sequelize" title="Sequelize">
 </p>
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-devops-cloud-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-devops-cloud-light.svg"><img src="assets/tool-devops-cloud-light.svg" height="36" alt="DevOps & cloud:"></picture>
-<img src="icons/gitlab.svg" width="36" alt="GitLab" title="GitLab">
-<img src="icons/kubernetes.svg" width="36" alt="Kubernetes" title="Kubernetes">
-<img src="icons/openshift.svg" width="36" alt="OpenShift" title="OpenShift">
-<img src="icons/nginx.svg" width="36" alt="Nginx" title="Nginx">
-<img src="icons/apache.svg" width="36" alt="Apache" title="Apache">
-<img src="icons/linux.svg" width="36" alt="Linux" title="Linux">
-<img src="icons/wsl.svg" width="36" alt="WSL" title="WSL">
-<img src="icons/oracle.svg" width="36" alt="Oracle" title="Oracle">
-<img src="icons/aws.svg" width="36" alt="AWS" title="AWS">
-<img src="icons/terraform.svg" width="36" alt="Terraform" title="Terraform">
-<img src="icons/cloudflare.svg" width="36" alt="Cloudflare" title="Cloudflare">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-devops-cloud-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-devops-cloud-light.svg"><img src="assets/tool-devops-cloud-light.svg" height="40" alt="DevOps & cloud:"></picture>
+<img src="icons/docker.svg" width="40" alt="Docker" title="Docker">
+<img src="icons/kubernetes.svg" width="40" alt="Kubernetes" title="Kubernetes">
+<img src="icons/aws.svg" width="40" alt="AWS" title="AWS">
+<img src="icons/githubactions.svg" width="40" alt="GitHub Actions" title="GitHub Actions">
+<img src="icons/gitlab.svg" width="40" alt="GitLab" title="GitLab">
+<img src="icons/openshift.svg" width="40" alt="OpenShift" title="OpenShift">
+<img src="icons/nginx.svg" width="40" alt="Nginx" title="Nginx">
+<img src="icons/apache.svg" width="40" alt="Apache" title="Apache">
+<img src="icons/linux.svg" width="40" alt="Linux" title="Linux">
+<img src="icons/wsl.svg" width="40" alt="WSL" title="WSL">
+<img src="icons/oracle.svg" width="40" alt="Oracle" title="Oracle">
+<img src="icons/terraform.svg" width="40" alt="Terraform" title="Terraform">
+<img src="icons/cloudflare.svg" width="40" alt="Cloudflare" title="Cloudflare">
+<img src="icons/vercel.svg" width="40" alt="Vercel" title="Vercel">
 </p>
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-workflow-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-workflow-light.svg"><img src="assets/tool-workflow-light.svg" height="36" alt="Workflow:"></picture>
-<img src="icons/git.svg" width="36" alt="Git" title="Git">
-<img src="icons/github.svg" width="36" alt="GitHub" title="GitHub">
-<img src="icons/npm.svg" width="36" alt="npm" title="npm">
-<img src="icons/yarn.svg" width="36" alt="Yarn" title="Yarn">
-<img src="icons/pnpm.svg" width="36" alt="pnpm" title="pnpm">
-<img src="icons/nx.svg" width="36" alt="Nx" title="Nx">
-<img src="icons/postman.svg" width="36" alt="Postman" title="Postman">
-<img src="icons/swagger.svg" width="36" alt="Swagger" title="Swagger">
-<img src="icons/figma.svg" width="36" alt="Figma" title="Figma">
-<img src="icons/notion.svg" width="36" alt="Notion" title="Notion">
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-workflow-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-workflow-light.svg"><img src="assets/tool-workflow-light.svg" height="40" alt="Workflow:"></picture>
+<img src="icons/git.svg" width="40" alt="Git" title="Git">
+<img src="icons/github.svg" width="40" alt="GitHub" title="GitHub">
+<img src="icons/npm.svg" width="40" alt="npm" title="npm">
+<img src="icons/yarn.svg" width="40" alt="Yarn" title="Yarn">
+<img src="icons/pnpm.svg" width="40" alt="pnpm" title="pnpm">
+<img src="icons/nx.svg" width="40" alt="Nx" title="Nx">
+<img src="icons/postman.svg" width="40" alt="Postman" title="Postman">
+<img src="icons/swagger.svg" width="40" alt="Swagger" title="Swagger">
+<img src="icons/figma.svg" width="40" alt="Figma" title="Figma">
+<img src="icons/notion.svg" width="40" alt="Notion" title="Notion">
 </p>
 
 <br>
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/section-process-m-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/section-process-m-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/section-process-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/section-process-light.svg">
   <img src="assets/section-process-light.svg" width="100%" alt="03 · Process">
 </picture>
 
+<details open>
+<summary><b>Frontend</b> &nbsp;·&nbsp; React / Next.js apps</summary>
+<br>
+
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/pipeline-m-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/pipeline-m-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/pipeline-light.svg">
-  <img src="assets/pipeline-light.svg" width="100%" alt="Delivery pipeline: commit with Git, lint with ESLint, type-check with TypeScript, unit tests with Jest and Vitest, end-to-end tests with Playwright, build with Docker, deploy to Vercel.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-frontend-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/pipeline-frontend-light.svg">
+  <img src="assets/pipeline-frontend-light.svg" width="100%" alt="Frontend pipeline: commit with Git, lint with ESLint, type-check with TypeScript, unit tests with Jest and Vitest, end-to-end tests with Playwright, build with Docker, deploy to Vercel.">
 </picture>
 
 - **Unit & integration** · Jest, Vitest, React Testing Library and MSW, testing behavior rather than implementation details
 - **End-to-end** · Playwright and Cypress on the flows that matter: login, checkout and payments
 - **Automated pipelines** · GitHub Actions, so every PR is linted, type-checked, tested and previewed
 
+</details>
+
+<details>
+<summary><b>Backend</b> &nbsp;·&nbsp; NestJS microservices</summary>
 <br>
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/quote-m-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/quote-m-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pipeline-backend-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/pipeline-backend-light.svg">
+  <img src="assets/pipeline-backend-light.svg" width="100%" alt="Backend pipeline: commit with Git, lint with ESLint, type-check with TypeScript, unit tests with Jest, build with Docker, orchestrate with Kubernetes, deploy to AWS.">
+</picture>
+
+- **Services** · NestJS microservices, each linted, type-checked and unit-tested with Jest in CI
+- **Delivery** · Containerized with Docker, orchestrated on Kubernetes, deployed to AWS
+
+</details>
+
+<br>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/quote-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/quote-light.svg">
   <img src="assets/quote-light.svg" width="100%" alt="Philosophy: The best code is the code you never had to write, and the code you did write should be tested.">
@@ -254,24 +263,18 @@ Early full-stack engineer at a startup, owning features end to end: from databas
 <br>
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/section-activity-m-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/section-activity-m-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/section-activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/section-activity-light.svg">
   <img src="assets/section-activity-light.svg" width="100%" alt="04 · Activity">
 </picture>
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RehimMammadov/RehimMammadov/metrics/languages-m.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RehimMammadov/RehimMammadov/metrics/languages-m-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RehimMammadov/RehimMammadov/metrics/languages.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RehimMammadov/RehimMammadov/metrics/languages-light.svg">
   <img src="https://raw.githubusercontent.com/RehimMammadov/RehimMammadov/metrics/languages-light.svg" width="100%" alt="Top 10 languages across my repositories, ranked by number of projects and then files. Regenerated daily by GitHub Actions.">
 </picture>
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RehimMammadov/RehimMammadov/output/github-contribution-grid-snake-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RehimMammadov/RehimMammadov/output/github-contribution-grid-snake.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RehimMammadov/RehimMammadov/output/github-contribution-grid-snake-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/RehimMammadov/RehimMammadov/output/github-contribution-grid-snake.svg">
   <img src="https://raw.githubusercontent.com/RehimMammadov/RehimMammadov/output/github-contribution-grid-snake.svg" width="100%" alt="Contribution graph being eaten by a snake. Regenerated every 12 hours.">
@@ -280,22 +283,18 @@ Early full-stack engineer at a startup, owning features end to end: from databas
 <br>
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/footer-m-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/footer-m-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg">
   <img src="assets/footer-light.svg" width="100%" alt="Let's talk. rehim.m04@gmail.com. Baku, Azerbaijan, UTC+4.">
 </picture>
 
 <p>
-  <a href="mailto:rehim.m04@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-email-light.svg"><img src="assets/btn-email-light.svg" height="40" alt="Email"></picture></a>
-  <a href="https://www.linkedin.com/in/rahim-mammadov-a79991269/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-linkedin-light.svg"><img src="assets/btn-linkedin-light.svg" height="40" alt="LinkedIn"></picture></a>
-  <a href="https://rahimmammadov.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-portfolio-light.svg"><img src="assets/btn-portfolio-light.svg" height="40" alt="Portfolio"></picture></a>
+  <a href="mailto:rehim.m04@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-email-light.svg"><img src="assets/btn-email-light.svg" height="36" alt="Email"></picture></a>
+  <a href="https://www.linkedin.com/in/rahim-mammadov-a79991269/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-linkedin-light.svg"><img src="assets/btn-linkedin-light.svg" height="36" alt="LinkedIn"></picture></a>
+  <a href="https://rahimmammadov.dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-portfolio-light.svg"><img src="assets/btn-portfolio-light.svg" height="36" alt="Portfolio"></picture></a>
 </p>
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/colophon-m-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/colophon-m-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/colophon-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/colophon-light.svg">
   <img src="assets/colophon-light.svg" width="100%" alt="Built with care, tested with intent, shipped through CI.">

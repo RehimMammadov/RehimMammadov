@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds every graphic used by README.md into assets/ — dark + light, desktop + phone.
+Builds every graphic used by README.md into assets/, in dark and light.
 
     pip install uharfbuzz fonttools cairosvg pillow
     python scripts/build_assets.py
@@ -10,7 +10,7 @@ All words that appear in the graphics live in CONTENT below: edit there, re-run,
 Fonts (SIL OFL) are fetched on first run from the Google Fonts repository.
 
 Design language — "spec sheet":
-  * one artboard width per layout (1200 desktop, 600 phone), so every graphic scales alike
+  * one artboard width (1200), so every graphic scales alike
   * Inter Tight for display, Instrument Serif Italic for voice, JetBrains Mono for data
   * hairline rules with ruler ticks; a single signal colour (mint) used as "the dot"
 """
@@ -34,18 +34,18 @@ ICONS = os.path.join(ROOT, "icons")
 # --------------------------------------------------------------------------- content
 CONTENT = {
     "name": "Rahim Mammadov",
-    "role": "Frontend & Full-Stack Engineer",
+    "role": "Software Engineer",
     "city": "Baku",
     "coords": "40.41°N 49.87°E",
     "manifesto": ["Clean UI", "Scalable systems", "Continuous growth"],
     "facts": [
-        ("STACK", "React · Vue · TypeScript · Next.js"),
+        ("STACK", "Next.js · NestJS · Docker + Kubernetes · AWS"),
         ("FOCUS", "Design systems · Testing · Performance"),
         ("STATUS", "Open to opportunities"),
     ],
     "sections": {
         "experience": ("01", "Experience", "4 ROLES · 2023 → 2026"),
-        "stack": ("02", "Stack", "CORE TOOLS · DAILY DRIVERS"),
+        "stack": ("02", "Stack", "TOOLS I WORK WITH"),
         "process": ("03", "Process", "HOW I SHIP"),
         "activity": ("04", "Activity", "UPDATED BY GITHUB ACTIONS"),
     },
@@ -56,24 +56,19 @@ CONTENT = {
         ("GoldenPay OJSC", "Frontend Developer", (2024, 2), (2024, 5)),
         ("Bamper Az", "Full-Stack Developer", (2023, 9), (2024, 2)),
     ],
-    # (column title, [(icon file in /icons, label)])
-    "core_stack": [
-        ("INTERFACE", [("react", "React"), ("vue", "Vue"), ("ts", "TypeScript"), ("nextjs", "Next.js")]),
-        ("STATE", [("zustand", "Zustand"), ("redux", "Redux Toolkit"), ("tanstack", "TanStack Query")]),
-        ("TESTING", [("jest", "Jest"), ("vitest", "Vitest"), ("testinglibrary", "Testing Library"),
-                     ("playwright", "Playwright")]),
-        ("BACKEND", [("php", "PHP"), ("laravel", "Laravel"), ("django", "Django"), ("nestjs", "NestJS")]),
-        ("DELIVERY", [("githubactions", "GitHub Actions"), ("docker", "Docker"), ("vercel", "Vercel")]),
-    ],
-    # Row labels for the toolbox icon rows in README.md (the icons themselves are plain <img> tags there)
+    # Row labels for the stack icon rows in README.md (the icons themselves are <img> tags there)
     "toolbox": ["FRONTEND", "STATE & DATA", "STYLING & UI", "TESTING & QUALITY", "BACKEND",
                 "DATABASES", "DEVOPS & CLOUD", "WORKFLOW"],
-    "pipeline": [("COMMIT", "Git"), ("LINT", "ESLint"), ("TYPE-CHECK", "TypeScript"), ("UNIT", "Jest · Vitest"),
-                 ("E2E", "Playwright"), ("BUILD", "Docker"), ("DEPLOY", "Vercel")],
+    "pipelines": {
+        "frontend": [("COMMIT", "Git"), ("LINT", "ESLint"), ("TYPE-CHECK", "TypeScript"), ("UNIT", "Jest · Vitest"),
+                     ("E2E", "Playwright"), ("BUILD", "Docker"), ("DEPLOY", "Vercel")],
+        "backend": [("COMMIT", "Git"), ("LINT", "ESLint"), ("TYPE-CHECK", "TypeScript"), ("UNIT", "Jest"),
+                    ("BUILD", "Docker"), ("ORCHESTRATE", "Kubernetes"), ("DEPLOY", "AWS")],
+    },
     "philosophy": "The best code is the code you never had to write — and the code you did write should be tested.",
     "footer": {
         "headline": "Let’s talk",
-        "lines": ["REHIM.M04@GMAIL.COM", "BAKU, AZERBAIJAN · UTC+4"],
+        "lines": ["rehim.m04@gmail.com", "BAKU, AZERBAIJAN · UTC+4"],
         "signoff": "BUILT WITH CARE · TESTED WITH INTENT · SHIPPED THROUGH CI",
     },
     "buttons": {"email": ("Email", True), "linkedin": ("LinkedIn", False), "portfolio": ("Portfolio", False)},
@@ -183,283 +178,145 @@ def ping_dot(s: Svg, x, y, r, t):
 
 
 # --------------------------------------------------------------------------- graphics
-def hero(t, phone=False) -> Svg:
+W = DESKTOP
+
+
+def hero(t) -> Svg:
     c = CONTENT
-    W = PHONE if phone else DESKTOP
     s = Svg(W, 0, f"{c['name']} — {c['role']}")
     s.css = PING + REDUCED_MOTION
-    ms = 15 if phone else 17
-    mono(s, c["role"].upper(), 0, 22, t.fg2, size=ms)
-    mono(s, c["city"].upper() if phone else f"{c['city'].upper()} · {c['coords']}", W, 22, t.fg2, "end", ms)
-    ruler(s, t, 44)
-
+    mono(s, c["role"].upper(), 0, 20, t.fg2, size=15)
+    mono(s, f"{c['city'].upper()} · {c['coords']}", W, 20, t.fg2, "end", 15)
+    ruler(s, t, 40)
     # The name, set edge to edge; the dot of the i is the signal light.
     text = c["name"].replace("i", "ı", 1)  # dotless ı (an Azerbaijani letter), so the dot can be drawn in mint
     size = fit(F.display, text, W, -.035)
     run = shape(F.display, text, size, -.035)
     ink0 = run.ink_bounds()[0]
-    base = 44 + 34 + size * .73
+    base = 40 + 34 + size * .73
     s.text(run, -ink0, base, t.fg)
     cx, cy, r = tittle(F.display, size)
     ping_dot(s, -ink0 + run.x_of(text.index("ı")) + cx, base - cy, r * 1.05, t)
-    rule = base + (28 if phone else 40)
+    rule = base + 36
     ruler(s, t, rule, ticks=False)
-
-    if not phone:
-        # manifesto (left) and a three-row datasheet (right) on one baseline grid
-        first, step = rule + 66, 58
-        for i, line in enumerate(c["manifesto"]):
-            dotted(s, F.serif, line, 54, 0, first + i * step, t)
-        tx, vx = 690, 830
-        for i, (label, value) in enumerate(c["facts"]):
-            y = first + i * step
-            mono(s, label, tx, y - 3, t.fg2, size=16)
-            x = vx
-            if label == "STATUS":
-                ping_dot(s, x + 6, y - 7.5, 6, t)
-                x += 22
-            s.text(shape(F.medium, value, 21, -.005), x, y, t.fg)
-            if i < len(c["facts"]) - 1:
-                s.line(tx, y + 22.5, W, y + 22.5, t.hair)
-        bottom = first + 2 * step + 38
-    else:
-        first, step = rule + 56, 48
-        for i, line in enumerate(c["manifesto"]):
-            dotted(s, F.serif, line, 44, 0, first + i * step, t)
-        y0 = first + 2 * step + 36
-        for i, (label, value) in enumerate(c["facts"]):
-            y = y0 + i * 52
-            s.line(0, y - .5, W, y - .5, t.hair)
-            mono(s, label, 0, y + 32, t.fg2, size=14)
-            x = 124
-            if label == "STATUS":
-                ping_dot(s, x + 6, y + 27, 6, t)
-                x += 22
-            s.text(shape(F.medium, value, 22, -.005), x, y + 35, t.fg)
-        bottom = y0 + 3 * 52
+    # manifesto (left) and a three-row datasheet (right) on one baseline grid
+    first, step = rule + 56, 50
+    for i, line in enumerate(c["manifesto"]):
+        dotted(s, F.serif, line, 44, 0, first + i * step, t)
+    tx, vx = 680, 800
+    for i, (label, value) in enumerate(c["facts"]):
+        y = first + i * step
+        mono(s, label, tx, y - 2, t.fg2, size=14)
+        x = vx
+        if label == "STATUS":
+            ping_dot(s, x + 5, y - 6.5, 5, t)
+            x += 18
+        run = shape(F.medium, value, 18, -.005)
+        if x + run.width > W:  # shrink long values to fit the column
+            run = shape(F.medium, value, 18 * (W - x) / run.width, -.005)
+        s.text(run, x, y, t.fg)
+        if i < len(c["facts"]) - 1:
+            s.line(tx, y + 19.5, W, y + 19.5, t.hair)
+    bottom = first + 2 * step + 32
     ruler(s, t, bottom, ticks=False)
-    s.height = bottom + 24
+    s.height = bottom + 16
     return s
 
 
-def section(t, key, phone=False) -> Svg:
+def section(t, key) -> Svg:
     no, title, note = CONTENT["sections"][key]
-    W = PHONE if phone else DESKTOP
-    if phone:
-        s = Svg(W, 122, f"{no} — {title}")
-        mono(s, no, 0, 20, t.ink, size=15)
-        mono(s, note, W, 20, t.fg2, "end", 13)
-        dotted(s, F.title, title, 54, 0, 88, t, tracking=-.02)
-        ruler(s, t, 108)
-        return s
-    s = Svg(W, 148, f"{no} — {title}")
-    mono(s, no, 0, 22, t.ink)
-    mono(s, note, W, 22, t.fg2, anchor="end")
-    dotted(s, F.title, title, 68, 0, 106, t, tracking=-.02)
-    ruler(s, t, 134)
+    s = Svg(W, 120, f"{no} — {title}")
+    mono(s, no, 0, 20, t.ink, size=15)
+    mono(s, note, W, 20, t.fg2, anchor="end", size=15)
+    dotted(s, F.title, title, 52, 0, 86, t, tracking=-.02)
+    ruler(s, t, 106)
     return s
 
 
-def _months(roles):
+def timeline(t) -> Svg:
+    roles = CONTENT["roles"]
     start = min(r[2] for r in roles)
     end = max(r[3] for r in roles)
     total = (end[0] - start[0]) * 12 + end[1] - start[1] + 1
-    return start, end, total
-
-
-def timeline(t, phone=False) -> Svg:
-    roles = CONTENT["roles"]
-    start, end, total = _months(roles)
-    W = PHONE if phone else DESKTOP
-
-    def scale(cx0, cx1):
-        pm = (cx1 - cx0) / total
-        return lambda ym, eom=False: cx0 + ((ym[0] - start[0]) * 12 + ym[1] - start[1] + (1 if eom else 0)) * pm
-
-    def bar(s, x0, x1, y, latest):
-        s.add(f'<path d="M{num(x0 + 6)} {num(y)}H{num(x1 - 6)}" stroke="{t.acc if latest else t.fg2}" '
-              f'stroke-width="12" stroke-linecap="round"/>')
-        if latest:
-            s.circle(x1 - 6, y, 11, t.acc)
-            s.circle(x1 - 6, y, 4.5, t.on_acc)
-
-    if phone:
-        row_h, top = 112, 44
-        h = top + row_h * len(roles)
-        s = Svg(W, h, "Career timeline, 2023 to 2026")
-        mx = scale(0, W - 2)
-        mono(s, "TIMELINE", 0, 20, t.fg2, size=14)
-        mono(s, f"{start[0]} → {end[0]}", W, 20, t.fg2, "end", 14)
-        s.line(0, top - .5, W, top - .5, t.hair)
-        for i, (company, role, a, b) in enumerate(roles):
-            y = top + i * row_h
-            latest = i == 0
-            s.text(shape(F.title, company, 26, -.01), 0, y + 38, t.fg)
-            mono(s, role.upper(), 0, y + 64, t.fg2, size=13)
-            mono(s, f"{fmt(a)} — {fmt(b)}", W, y + 64, t.ink if latest else t.fg2, "end", 13)
-            by = y + 88
-            s.line(0, by, W, by, t.track, sw=2)
-            for yy in range(start[0] + 1, end[0] + 1):  # year ticks on the track
-                s.line(mx((yy, 1)), by - 7, mx((yy, 1)), by + 7, t.hair)
-            bar(s, mx(a), mx(b, True), by, latest)
-            s.line(0, y + row_h - .5, W, y + row_h - .5, t.hair)
-        return s
-
-    cx0, cx1 = 340, W - 14
-    mx = scale(cx0, cx1)
-    row_h, top = 84, 44
+    cx0, cx1 = 300, W - 12
+    pm = (cx1 - cx0) / total
+    mx = lambda ym, eom=False: cx0 + ((ym[0] - start[0]) * 12 + ym[1] - start[1] + (1 if eom else 0)) * pm
+    row_h, top = 68, 38
     h = top + row_h * len(roles) + 4
     s = Svg(W, h, "Career timeline, 2023 to 2026")
-    mono(s, "TIMELINE", 0, 20, t.fg2, size=16)
-    for y in range(start[0], end[0] + 1):  # year labels centred in each year's span
+    mono(s, "TIMELINE", 0, 18, t.fg2, size=13)
+    for y in range(start[0], end[0] + 1):
         a = mx((y, 1)) if y > start[0] else cx0
         b = mx((y, 12), True) if y < end[0] else cx1
-        mono(s, str(y), (a + b) / 2, 20, t.fg2, anchor="middle", size=16)
+        mono(s, str(y), (a + b) / 2, 18, t.fg2, anchor="middle", size=13)
         if y > start[0]:
-            s.line(a, 32, a, h - 4, t.hair, extra=' stroke-dasharray="2 6"')
+            s.line(a, 28, a, h - 4, t.hair, extra=' stroke-dasharray="2 6"')
     s.line(0, top - .5, W, top - .5, t.hair)
     for i, (company, role, a, b) in enumerate(roles):
         y = top + i * row_h
         latest = i == 0
-        s.text(shape(F.title, company, 24, -.01), 0, y + 38, t.fg)
-        mono(s, role.upper(), 0, y + 64, t.fg2, size=15)
+        s.text(shape(F.title, company, 20, -.01), 0, y + 30, t.fg)
+        mono(s, role.upper(), 0, y + 52, t.fg2, size=12)
         x0, x1 = mx(a), mx(b, True)
-        mono(s, f"{fmt(a)} — {fmt(b)}", x0, y + 34, t.ink if latest else t.fg2, size=15)
-        s.line(cx0, y + 54, cx1, y + 54, t.track, sw=2)
-        bar(s, x0, x1, y + 54, latest)
+        mono(s, f"{fmt(a)} — {fmt(b)}", x0, y + 28, t.ink if latest else t.fg2, size=12)
+        by = y + 45
+        s.line(cx0, by, cx1, by, t.track, sw=2)
+        s.add(f'<path d="M{num(x0 + 5)} {by}H{num(x1 - 5)}" stroke="{t.acc if latest else t.fg2}" '
+              f'stroke-width="10" stroke-linecap="round"/>')
+        if latest:
+            s.circle(x1 - 5, by, 9, t.acc)
+            s.circle(x1 - 5, by, 3.5, t.on_acc)
         s.line(0, y + row_h - .5, W, y + row_h - .5, t.hair)
     return s
 
 
-def stack(t, phone=False) -> Svg:
-    cols = CONTENT["core_stack"]
-    if phone:
-        W, cw, gap, row_h, icon = PHONE, 288, 24, 58, 40
-        pairs = [cols[i:i + 2] for i in range(0, len(cols), 2)]
-        h = sum(44 + max(len(c[1]) for c in p) * row_h + 26 for p in pairs)
-        s = Svg(W, h, "Core stack")
-        y = 0
-        for pair in pairs:
-            n = max(len(c[1]) for c in pair)
-            for ci, (title, items) in enumerate(pair):
-                x = ci * (cw + gap)
-                mono(s, title, x, y + 20, t.fg2, size=14)
-                mono(s, f"0{len(items)}", x + cw, y + 20, t.fg3, "end", 14)
-                s.line(x, y + 34.5, x + cw, y + 34.5, t.hair)
-                for ri, (file, label) in enumerate(items):
-                    yy = y + 46 + ri * row_h
-                    s.image(x, yy, icon, icon, icon_href(file, 44))
-                    s.text(shape(F.medium, label, 22, -.005), x + icon + 14, yy + 28, t.fg)
-            y += 44 + n * row_h + 26
-        return s
-
-    W = DESKTOP
-    rows = max(len(items) for _, items in cols)
-    row_h, head, icon = 64, 46, 44
-    h = head + 14 + rows * row_h + 6
-    s = Svg(W, h, "Core stack")
-    cw = W / len(cols)
-    for ci, (title, items) in enumerate(cols):
-        x = ci * cw + (0 if ci == 0 else 22)
-        mono(s, title, x, 24, t.fg2, size=16)
-        mono(s, f"0{len(items)}", (ci + 1) * cw - (0 if ci == len(cols) - 1 else 20), 24, t.fg3, "end", 16)
-        if ci:
-            s.line(ci * cw + .5, head, ci * cw + .5, h, t.hair)
-        for ri, (file, label) in enumerate(items):
-            y = head + 14 + ri * row_h
-            s.image(x, y, icon, icon, icon_href(file, icon))
-            s.text(shape(F.medium, label, 21, -.005), x + icon + 14, y + 29, t.fg)
-    s.line(0, head + .5, W, head + .5, t.hair)
-    s.line(0, h - .5, W, h - .5, t.hair)
-    return s
-
-
-def toolbox_head(t, phone=False) -> Svg:
-    W = PHONE if phone else DESKTOP
-    s = Svg(W, 40, "Also in the toolbox")
-    size = 14 if phone else 16
-    mono(s, "ALSO IN THE TOOLBOX", 0, 22, t.fg2, size=size)
-    if not phone:
-        mono(s, "HOVER FOR NAMES", W, 22, t.fg3, "end", size)
-    s.line(0, 38.5, W, 38.5, t.hair)
-    return s
-
-
 def toolbox_label(t, label: str) -> Svg:
-    """Fixed-size row label (shown at 180×36 CSS px) that sits inline before a row of icons."""
-    s = Svg(180, 36, label.title())
-    s.circle(4, 18, 3.5, t.acc)
-    s.text(shape(F.mono, label, 12, .08), 16, 22.5, t.fg2)
+    """Fixed-size row label (shown at 170×40 CSS px) that sits inline before a row of icons."""
+    s = Svg(170, 40, label.title())
+    s.circle(4, 20, 3.5, t.acc)
+    s.text(shape(F.mono, label, 11.5, .08), 15, 24.5, t.fg2)
     return s
 
 
-def pipeline(t, phone=False) -> Svg:
-    stages = CONTENT["pipeline"]
+def pipeline(t, kind) -> Svg:
+    stages = CONTENT["pipelines"][kind]
     n = len(stages)
-    T, travel = 7.0, .78  # seconds per loop, share of the loop spent travelling
-    title = "Delivery pipeline: commit, lint, type-check, unit tests, end-to-end tests, build, deploy"
-
-    def css(axis, dist):
-        rules = [f"@keyframes go{{0%{{transform:translate{axis}(0);opacity:1}}{travel*100:.0f}%{{transform:translate{axis}({dist:.0f}px);opacity:1}}"
-                 f"{travel*100+6:.0f}%,100%{{transform:translate{axis}({dist:.0f}px);opacity:0}}}}"
-                 f".pk{{animation:go {T}s cubic-bezier(.45,0,.55,1) infinite}}"]
-        for i in range(n):
-            at = travel * 100 * i / (n - 1)
-            rules.append(f"@keyframes n{i}{{0%,{max(at-.5,0):.1f}%{{fill:transparent}}{at+.5:.1f}%,94%{{fill:{t.acc}}}100%{{fill:transparent}}}}"
-                         f".n{i}{{animation:n{i} {T}s linear infinite}}")
-        return "".join(rules) + REDUCED_MOTION
-
-    def node(s, i, x, y):
-        s.add(f'<circle class="n{i}" cx="{num(x)}" cy="{num(y)}" r="9" fill="transparent" '
-              f'stroke="{t.acc if i == n - 1 else t.fg2}" stroke-width="1.5"/>')
-
-    if phone:
-        W, row_h, lx = PHONE, 60, 14
-        ys = [30 + i * row_h for i in range(n)]
-        s = Svg(W, ys[-1] + 34, title)
-        s.css = css("Y", ys[-1] - ys[0])
-        for i, (stage, tool) in enumerate(stages):
-            y = ys[i]
-            mono(s, stage, 48, y + 5.5, t.fg2, size=14)
-            s.text(shape(F.medium, tool, 22, -.005), W, y + 8, t.fg, anchor="end")
-            if i < n - 1:
-                s.line(lx, y + 16, lx, ys[i + 1] - 16, t.hair, sw=1.5)
-                s.line(48, y + row_h / 2 - .5, W, y + row_h / 2 - .5, t.hair)
-        for i in range(n):
-            node(s, i, lx, ys[i])
-        s.add(f'<circle class="pk" cx="{lx}" cy="{ys[0]}" r="5" fill="{t.acc}"/>')
-        s.line(0, s.height - .5, W, s.height - .5, t.hair)
-        return s
-
-    W = DESKTOP
-    x0, x1, ty = 64, W - 64, 62
+    T, travel = 7.0, .78
+    x0, x1, ty = 64, W - 64, 52
     xs = [x0 + i * (x1 - x0) / (n - 1) for i in range(n)]
-    s = Svg(W, 150, title)
-    s.css = css("X", x1 - x0)
-    for i, (stage, tool) in enumerate(stages):
-        mono(s, stage, xs[i], 20, t.fg2, anchor="middle", size=15)
-        s.text(shape(F.medium, tool, 21, -.005), xs[i], 116, t.fg, anchor="middle")
-        if i < n - 1:
-            s.line(xs[i] + 16, ty, xs[i + 1] - 16, ty, t.hair, sw=1.5)
+    s = Svg(W, 124, f"{kind.title()} delivery pipeline: " + ", ".join(f"{a.lower()} ({b})" for a, b in stages))
+    rules = [f"@keyframes go{{0%{{transform:translateX(0);opacity:1}}{travel*100:.0f}%{{transform:translateX({x1-x0:.0f}px);opacity:1}}"
+             f"{travel*100+6:.0f}%,100%{{transform:translateX({x1-x0:.0f}px);opacity:0}}}}"
+             f".pk{{animation:go {T}s cubic-bezier(.45,0,.55,1) infinite}}"]
     for i in range(n):
-        node(s, i, xs[i], ty)
-    s.add(f'<circle class="pk" cx="{x0}" cy="{ty}" r="5" fill="{t.acc}"/>')
-    s.line(0, 149.5, W, 149.5, t.hair)
+        at = travel * 100 * i / (n - 1)
+        rules.append(f"@keyframes n{i}{{0%,{max(at-.5,0):.1f}%{{fill:transparent}}{at+.5:.1f}%,94%{{fill:{t.acc}}}100%{{fill:transparent}}}}"
+                     f".n{i}{{animation:n{i} {T}s linear infinite}}")
+    s.css = "".join(rules) + REDUCED_MOTION
+    for i, (stage, tool) in enumerate(stages):
+        mono(s, stage, xs[i], 18, t.fg2, anchor="middle", size=13)
+        s.text(shape(F.medium, tool, 18, -.005), xs[i], 96, t.fg, anchor="middle")
+        if i < n - 1:
+            s.line(xs[i] + 14, ty, xs[i + 1] - 14, ty, t.hair, sw=1.5)
+    for i in range(n):
+        s.add(f'<circle class="n{i}" cx="{num(xs[i])}" cy="{ty}" r="8" fill="transparent" '
+              f'stroke="{t.acc if i == n - 1 else t.fg2}" stroke-width="1.5"/>')
+    s.add(f'<circle class="pk" cx="{x0}" cy="{ty}" r="4.5" fill="{t.acc}"/>')
+    s.line(0, 123.5, W, 123.5, t.hair)
     return s
 
 
-def quote(t, phone=False) -> Svg:
+def quote(t) -> Svg:
     text = CONTENT["philosophy"]
-    W = PHONE if phone else DESKTOP
-    size, lh = (40, 48) if phone else (52, 62)
+    size, lh = 40, 50
     lines = wrap(F.serif, text, size, W - 20)
-    top = 66 + (24 if phone else 34)
-    s = Svg(W, top + (len(lines) - 1) * lh + 30, text)
-    s.circle(6, 15, 6, t.acc)
-    mono(s, "PHILOSOPHY", 22, 21, t.fg2, size=14 if phone else 16)
+    top = 82
+    s = Svg(W, top + (len(lines) - 1) * lh + 24, text)
+    s.circle(5, 14, 5, t.acc)
+    mono(s, "PHILOSOPHY", 18, 19, t.fg2, size=14)
     for i, line in enumerate(lines):
         y = top + i * lh
-        if i == len(lines) - 1:  # the last word — "tested." — carries the accent
+        if i == len(lines) - 1:
             head, last = line.rsplit(" ", 1)
             w = s.text(shape(F.serif, head + " ", size), 0, y, t.fg)
             s.text(shape(F.serif, last, size), w, y, t.ink)
@@ -468,39 +325,22 @@ def quote(t, phone=False) -> Svg:
     return s
 
 
-def footer(t, phone=False) -> Svg:
+def footer(t) -> Svg:
     f = CONTENT["footer"]
-    W = PHONE if phone else DESKTOP
-    s = Svg(W, 0, "Let's talk")
+    s = Svg(W, 170, "Let's talk")
     ruler(s, t, 0)
-    if phone:
-        size = fit(F.display, f["headline"] + ".", W, -.035)
-        base = 30 + size * .73
-        dotted(s, F.display, f["headline"], size, 0, base, t, tracking=-.035)
-        for i, line in enumerate(f["lines"]):
-            mono(s, line, 0, base + 46 + i * 26, t.fg2, size=15)
-        s.height = base + 46 + 26 + 22
-        return s
-    dotted(s, F.display, f["headline"], 150, 0, 196, t, tracking=-.035)
+    dotted(s, F.display, f["headline"], 110, 0, 146, t, tracking=-.035)
     for i, line in enumerate(f["lines"]):
-        mono(s, line, W, 150 + i * 30, t.fg2, anchor="end", size=17)
-    s.height = 226
+        mono(s, line, W, 116 + i * 26, t.fg2, anchor="end", size=15)
     return s
 
 
-def colophon(t, phone=False) -> Svg:
+def colophon(t) -> Svg:
     f = CONTENT["footer"]
-    W = PHONE if phone else DESKTOP
-    if phone:
-        s = Svg(W, 64, f["signoff"].title())
-        s.line(0, .5, W, .5, t.hair)
-        for i, part in enumerate(["BUILT WITH CARE · TESTED WITH INTENT", "SHIPPED THROUGH CI"]):
-            mono(s, part, 0, 26 + i * 24, t.fg3, size=13)
-        return s
-    s = Svg(W, 40, f["signoff"].title())
+    s = Svg(W, 36, f["signoff"].title())
     s.line(0, .5, W, .5, t.hair)
-    mono(s, f["signoff"], 0, 28, t.fg3, size=15)
-    mono(s, CONTENT["name"].upper(), W, 28, t.fg3, anchor="end", size=15)
+    mono(s, f["signoff"], 0, 26, t.fg3, size=13)
+    mono(s, CONTENT["name"].upper(), W, 26, t.fg3, anchor="end", size=13)
     return s
 
 
@@ -554,21 +394,16 @@ def slug(label: str) -> str:
 
 def main():
     os.makedirs(ASSETS, exist_ok=True)
-    responsive = {"hero": hero, "timeline": timeline, "stack": stack, "toolbox": toolbox_head,
-                  "pipeline": pipeline, "quote": quote, "footer": footer, "colophon": colophon,
-                  **{f"section-{k}": (lambda t, phone, k=k: section(t, k, phone)) for k in CONTENT["sections"]}}
-    fixed = {**{f"btn-{k}": (lambda t, k=k: button(t, k)) for k in CONTENT["buttons"]},
-             **{f"tool-{slug(l)}": (lambda t, l=l: toolbox_label(t, l)) for l in CONTENT["toolbox"]}}
+    jobs = {"hero": hero, "timeline": timeline, "quote": quote, "footer": footer, "colophon": colophon,
+            **{f"section-{k}": (lambda t, k=k: section(t, k)) for k in CONTENT["sections"]},
+            **{f"pipeline-{k}": (lambda t, k=k: pipeline(t, k)) for k in CONTENT["pipelines"]},
+            **{f"btn-{k}": (lambda t, k=k: button(t, k)) for k in CONTENT["buttons"]},
+            **{f"tool-{slug(l)}": (lambda t, l=l: toolbox_label(t, l)) for l in CONTENT["toolbox"]}}
     wanted = set()
     for theme, t in THEMES.items():
-        for name, fn in responsive.items():
-            for phone in (False, True):
-                wanted.add(f"{name}{'-m' if phone else ''}-{theme}.svg")
-                with open(os.path.join(ASSETS, f"{name}{'-m' if phone else ''}-{theme}.svg"), "w") as fh:
-                    fh.write(fn(t, phone).render())
-        for name, fn in fixed.items():
+        for name, fn in jobs.items():
             wanted.add(f"{name}-{theme}.svg")
-            with open(os.path.join(ASSETS, f"{name}-{theme}.svg"), "w") as fh:
+            with open(os.path.join(ASSETS, f"{name}-{theme}.svg"), "w", encoding="utf-8") as fh:
                 fh.write(fn(t).render())
     for stale in set(os.listdir(ASSETS)) - wanted:  # keep the folder in sync with CONTENT
         if stale.endswith(".svg"):

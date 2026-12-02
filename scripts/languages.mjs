@@ -121,15 +121,15 @@ function typeset(defs, face, text, size, x, y, fill, { anchor = "start", trackin
 }
 
 function render(t, phone = false) {
-  const W = phone ? 600 : 1200, rowH = phone ? 62 : 66, head = 40, gap = 60;
+  const W = phone ? 600 : 1200, rowH = phone ? 62 : 56, head = 40, gap = 60;
   const cols = phone ? 1 : 2;
   const colW = (W - gap * (cols - 1)) / cols;
   const perCol = Math.ceil(top.length / cols);
   const H = head + perCol * rowH + 2;
   const maxProjects = top[0]?.[1].projects || 1;
   const defs = new Map();
-  const small = phone ? 13 : 15;
-  const mono = (s, x, y, fill, o = {}) => typeset(defs, "mono", s.toUpperCase(), o.size ?? (phone ? 14 : 16), x, y, fill, { tracking: 0.1, ...o });
+  const small = 13;
+  const mono = (s, x, y, fill, o = {}) => typeset(defs, "mono", s.toUpperCase(), o.size ?? 14, x, y, fill, { tracking: 0.1, ...o });
   const out = [];
 
   out.push(mono(phone ? `Top ${top.length} languages` : `Top ${top.length} languages · ranked by projects, then files`, 0, 22, t.fg2));
@@ -142,13 +142,13 @@ function render(t, phone = false) {
     const x = col * (colW + gap), y = head + row * rowH;
     const lead = i === 0;
     const nx = x + (phone ? 58 : 66);
-    out.push(mono(String(i + 1).padStart(2, "0"), x, y + 38, lead ? t.ink : t.fg3, { size: small }));
-    out.push(`<circle cx="${n2(nx - 16)}" cy="${y + 31}" r="6" fill="${COLORS[lang] || t.fg3}"/>`);
-    out.push(typeset(defs, "sans", lang, phone ? 22 : 21, nx, y + 38, t.fg, { tracking: -0.005 }));
-    out.push(mono(`${s.projects} proj · ${s.files} files`, x + colW, y + 38, t.fg2, { anchor: "end", size: small }));
+    out.push(mono(String(i + 1).padStart(2, "0"), x, y + 33, lead ? t.ink : t.fg3, { size: small }));
+    out.push(`<circle cx="${n2(nx - 16)}" cy="${y + 27}" r="5" fill="${COLORS[lang] || t.fg3}"/>`);
+    out.push(typeset(defs, "sans", lang, 18, nx, y + 33, t.fg, { tracking: -0.005 }));
+    out.push(mono(`${s.projects} proj · ${s.files} files`, x + colW, y + 33, t.fg2, { anchor: "end", size: small }));
     const bw = x + colW - nx, fill = Math.max(4, (s.projects / maxProjects) * bw);
-    out.push(`<path d="M${nx} ${y + 52}H${n2(nx + bw)}" stroke="${t.track}" stroke-width="2"/>`);
-    out.push(`<path d="M${nx + 2} ${y + 52}H${n2(nx + fill - 2)}" stroke="${lead ? t.acc : t.fg2}" stroke-width="4" stroke-linecap="round"/>`);
+    out.push(`<path d="M${nx} ${y + 45}H${n2(nx + bw)}" stroke="${t.track}" stroke-width="2"/>`);
+    out.push(`<path d="M${nx + 2} ${y + 45}H${n2(nx + fill - 2)}" stroke="${lead ? t.acc : t.fg2}" stroke-width="4" stroke-linecap="round"/>`);
     out.push(`<path d="M${x} ${y + rowH - .5}H${n2(x + colW)}" stroke="${t.hair}"/>`);
   });
 
