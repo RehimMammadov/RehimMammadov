@@ -21,8 +21,7 @@
 
 I build customer-facing web products end to end. Most recently that meant the policy, claims, authentication and payment flows of an enterprise insurance platform at **Qala Insurance**: React and Vue on the front, PHP and Laravel behind. I care about interfaces that are clean, accessible and fast, and about the tests and pipelines that keep them that way.
 
-- **Learning** · Next.js App Router, GraphQL, system design, end-to-end testing and accessibility
-- **Aiming for** · Senior Full-Stack Engineer: deeper architecture, still hands-on with the frontend
+- **Learning** · Java Spring, Kafka, microservice architecture, end-to-end testing and accessibility
 - **Fun fact** · I automate things twice: once to save time, once for fun
 
 <br>
