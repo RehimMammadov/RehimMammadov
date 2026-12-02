@@ -1,0 +1,28 @@
+# Rebuilds the README graphics in /assets when their source (scripts/build_assets.py) or /icons change.
+name: Build Assets
+
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/build_assets.py", "scripts/svgkit.py", "icons/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install uharfbuzz fonttools cairosvg pillow
+      - run: python scripts/build_assets.py
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets scripts/glyphs.json
+          git diff --cached --quiet || (git commit -m "Rebuild README graphics" && git push)

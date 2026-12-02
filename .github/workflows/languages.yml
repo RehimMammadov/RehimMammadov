@@ -29,7 +29,7 @@ jobs:
 
       - name: Publish to metrics branch
         run: |
-          mkdir -p /tmp/out && mv languages.svg /tmp/out/
+          mkdir -p /tmp/out && mv languages*.svg /tmp/out/
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git fetch origin metrics || true
@@ -38,7 +38,7 @@ jobs:
           else
             git checkout --orphan metrics && git rm -rf . >/dev/null
           fi
-          cp /tmp/out/languages.svg .
-          git add languages.svg
-          git commit -m "Update languages.svg" || exit 0
+          cp /tmp/out/languages*.svg .
+          git add languages*.svg
+          git commit -m "Update languages chart" || exit 0
           git push origin metrics
