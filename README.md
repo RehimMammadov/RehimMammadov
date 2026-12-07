@@ -195,6 +195,7 @@ Early full-stack engineer at a startup, owning features end to end: from databas
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-devops-cloud-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-devops-cloud-light.svg"><img src="assets/tool-devops-cloud-light.svg" height="40" alt="DevOps & cloud:"></picture>
 <img src="icons/docker.svg" width="40" alt="Docker" title="Docker">
 <img src="icons/kubernetes.svg" width="40" alt="Kubernetes" title="Kubernetes">
+<img src="icons/openshift.svg" width="40" alt="OpenShift" title="OpenShift">
 <img src="icons/aws.svg" width="40" alt="AWS" title="AWS">
 <img src="icons/azure.svg" width="40" alt="Azure" title="Azure">
 <img src="icons/oracle.svg" width="40" alt="Oracle Cloud" title="Oracle Cloud">
@@ -205,9 +206,10 @@ Early full-stack engineer at a startup, owning features end to end: from databas
 <img src="icons/railway.svg" width="40" alt="Railway" title="Railway">
 <img src="icons/githubactions.svg" width="40" alt="GitHub Actions" title="GitHub Actions">
 <img src="icons/gitlab.svg" width="40" alt="GitLab" title="GitLab">
-<img src="icons/openshift.svg" width="40" alt="OpenShift" title="OpenShift">
 <img src="icons/nginx.svg" width="40" alt="Nginx" title="Nginx">
 <img src="icons/apache.svg" width="40" alt="Apache" title="Apache">
+<br>
+<img src="icons/spacer.svg" height="40" alt="">
 <img src="icons/linux.svg" width="40" alt="Linux" title="Linux">
 <img src="icons/wsl.svg" width="40" alt="WSL" title="WSL">
 </p>
