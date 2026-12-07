@@ -155,6 +155,14 @@ Early full-stack engineer at a startup, owning features end to end: from databas
 </p>
 
 <p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-mobile-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-mobile-light.svg"><img src="assets/tool-mobile-light.svg" height="40" alt="Mobile:"></picture>
+<img src="icons/react.svg" width="40" alt="React Native" title="React Native">
+<img src="icons/expo.svg" width="40" alt="Expo" title="Expo">
+<img src="icons/dart.svg" width="40" alt="Dart" title="Dart">
+<img src="icons/flutter.svg" width="40" alt="Flutter" title="Flutter">
+</p>
+
+<p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-backend-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-backend-light.svg"><img src="assets/tool-backend-light.svg" height="40" alt="Backend:"></picture>
 <img src="icons/nestjs.svg" width="40" alt="NestJS" title="NestJS">
 <img src="icons/nodejs.svg" width="40" alt="Node.js" title="Node.js">
@@ -173,6 +181,8 @@ Early full-stack engineer at a startup, owning features end to end: from databas
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-databases-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/tool-databases-light.svg"><img src="assets/tool-databases-light.svg" height="40" alt="Databases:"></picture>
 <img src="icons/postgres.svg" width="40" alt="PostgreSQL" title="PostgreSQL">
 <img src="icons/mysql.svg" width="40" alt="MySQL" title="MySQL">
+<img src="icons/mssql.svg" width="40" alt="Microsoft SQL Server" title="Microsoft SQL Server">
+<img src="icons/mariadb.svg" width="40" alt="MariaDB" title="MariaDB">
 <img src="icons/mongodb.svg" width="40" alt="MongoDB" title="MongoDB">
 <img src="icons/redis.svg" width="40" alt="Redis" title="Redis">
 <img src="icons/firebase.svg" width="40" alt="Firebase" title="Firebase">
@@ -186,6 +196,13 @@ Early full-stack engineer at a startup, owning features end to end: from databas
 <img src="icons/docker.svg" width="40" alt="Docker" title="Docker">
 <img src="icons/kubernetes.svg" width="40" alt="Kubernetes" title="Kubernetes">
 <img src="icons/aws.svg" width="40" alt="AWS" title="AWS">
+<img src="icons/azure.svg" width="40" alt="Azure" title="Azure">
+<img src="icons/oracle.svg" width="40" alt="Oracle Cloud" title="Oracle Cloud">
+<img src="icons/terraform.svg" width="40" alt="Terraform" title="Terraform">
+<img src="icons/cloudflare.svg" width="40" alt="Cloudflare" title="Cloudflare">
+<img src="icons/vercel.svg" width="40" alt="Vercel" title="Vercel">
+<img src="icons/netlify.svg" width="40" alt="Netlify" title="Netlify">
+<img src="icons/railway.svg" width="40" alt="Railway" title="Railway">
 <img src="icons/githubactions.svg" width="40" alt="GitHub Actions" title="GitHub Actions">
 <img src="icons/gitlab.svg" width="40" alt="GitLab" title="GitLab">
 <img src="icons/openshift.svg" width="40" alt="OpenShift" title="OpenShift">
@@ -193,10 +210,6 @@ Early full-stack engineer at a startup, owning features end to end: from databas
 <img src="icons/apache.svg" width="40" alt="Apache" title="Apache">
 <img src="icons/linux.svg" width="40" alt="Linux" title="Linux">
 <img src="icons/wsl.svg" width="40" alt="WSL" title="WSL">
-<img src="icons/oracle.svg" width="40" alt="Oracle" title="Oracle">
-<img src="icons/terraform.svg" width="40" alt="Terraform" title="Terraform">
-<img src="icons/cloudflare.svg" width="40" alt="Cloudflare" title="Cloudflare">
-<img src="icons/vercel.svg" width="40" alt="Vercel" title="Vercel">
 </p>
 
 <p>
@@ -207,10 +220,15 @@ Early full-stack engineer at a startup, owning features end to end: from databas
 <img src="icons/yarn.svg" width="40" alt="Yarn" title="Yarn">
 <img src="icons/pnpm.svg" width="40" alt="pnpm" title="pnpm">
 <img src="icons/nx.svg" width="40" alt="Nx" title="Nx">
+<img src="icons/maven.svg" width="40" alt="Maven" title="Maven">
+<img src="icons/gradle.svg" width="40" alt="Gradle" title="Gradle">
+<img src="icons/androidstudio.svg" width="40" alt="Android Studio" title="Android Studio">
+<img src="icons/xcode.svg" width="40" alt="Xcode" title="Xcode">
 <img src="icons/postman.svg" width="40" alt="Postman" title="Postman">
 <img src="icons/swagger.svg" width="40" alt="Swagger" title="Swagger">
 <img src="icons/figma.svg" width="40" alt="Figma" title="Figma">
 <img src="icons/notion.svg" width="40" alt="Notion" title="Notion">
+<img src="icons/jira.svg" width="40" alt="Jira" title="Jira">
 </p>
 
 <br>

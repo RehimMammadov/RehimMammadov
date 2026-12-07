@@ -57,7 +57,8 @@ CONTENT = {
         ("Bamper Az", "Full-Stack Developer", (2023, 9), (2024, 2)),
     ],
     # Row labels for the stack icon rows in README.md (the icons themselves are <img> tags there)
-    "toolbox": ["FRONTEND", "STATE & DATA", "STYLING & UI", "TESTING & QUALITY", "BACKEND",
+    "toolbox": ["FRONTEND", "STATE & DATA", "STYLING & UI", "TESTING & QUALITY", "MOBILE",
+                "BACKEND",
                 "DATABASES", "DEVOPS & CLOUD", "WORKFLOW"],
     "pipelines": {
         "frontend": [("COMMIT", "Git"), ("LINT", "ESLint"), ("TYPE-CHECK", "TypeScript"), ("UNIT", "Jest · Vitest"),
