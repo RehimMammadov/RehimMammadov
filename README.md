@@ -132,6 +132,8 @@ Early full-stack engineer at a startup, owning features end to end: from databas
 <img src="icons/styledcomponents.svg" width="40" alt="styled-components" title="styled-components">
 <img src="icons/emotion.svg" width="40" alt="Emotion" title="Emotion">
 <img src="icons/materialui.svg" width="40" alt="Material UI" title="Material UI">
+<img src="icons/mantine.svg" width="40" alt="Mantine" title="Mantine">
+<img src="icons/aceternity.svg" width="40" alt="Aceternity UI" title="Aceternity UI">
 <img src="icons/bootstrap.svg" width="40" alt="Bootstrap" title="Bootstrap">
 <img src="icons/shadcn.svg" width="40" alt="shadcn/ui" title="shadcn/ui">
 <img src="icons/radix.svg" width="40" alt="Radix UI" title="Radix UI">
