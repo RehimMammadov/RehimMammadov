@@ -33,8 +33,20 @@ I build customer-facing web products end to end. Most recently that meant the po
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/timeline-light.svg">
-  <img src="assets/timeline-light.svg" width="100%" alt="Career timeline. Qala Insurance, Frontend Developer, Nov 2025 to Jul 2026. Qala Life Insurance, Frontend Developer, Jul 2024 to Jul 2026. GoldenPay OJSC, Frontend Developer, Feb 2024 to May 2024. Bamper Az, Full-Stack Developer, Sep 2023 to Feb 2024.">
+  <img src="assets/timeline-light.svg" width="100%" alt="Career timeline. Nufuz AI, Frontend Developer, Aug 2026 to present. Qala Insurance, Frontend Developer, Nov 2025 to Jul 2026. Qala Life Insurance, Frontend Developer, Jul 2024 to Jul 2026. GoldenPay OJSC, Frontend Developer, Feb 2024 to May 2024. Bamper Az, Full-Stack Developer, Sep 2023 to Feb 2024.">
 </picture>
+
+<details open>
+<summary><b>Nufuz AI</b> &nbsp;·&nbsp; Frontend Developer &nbsp;·&nbsp; <sub>AUG 2026 — PRESENT</sub></summary>
+
+Frontend for an AI-powered platform for influencers at an early-stage startup.
+
+- Building the frontend of an AI-powered platform for influencers
+- Integrating AI services and APIs into user-facing product features
+
+`AI Integrations`
+
+</details>
 
 <details open>
 <summary><b>Qala Insurance</b> &nbsp;·&nbsp; Frontend Developer &nbsp;·&nbsp; <sub>NOV 2025 — JUL 2026</sub></summary>

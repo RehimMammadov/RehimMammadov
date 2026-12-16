@@ -17,6 +17,7 @@ Design language — "spec sheet":
 from __future__ import annotations
 
 import base64
+import datetime
 import io
 import json
 import os
@@ -44,13 +45,14 @@ CONTENT = {
         ("STATUS", "Open to opportunities"),
     ],
     "sections": {
-        "experience": ("01", "Experience", "4 ROLES · 2023 → 2026"),
+        "experience": ("01", "Experience", "5 ROLES · 2023 → 2026"),
         "stack": ("02", "Stack", "TOOLS I WORK WITH"),
         "process": ("03", "Process", "HOW I SHIP"),
         "activity": ("04", "Activity", "UPDATED BY GITHUB ACTIONS"),
     },
-    # (company, role, start (year, month), end (year, month)) — most recent first
+    # (company, role, start (year, month), end (year, month) or None for a current role) — most recent first
     "roles": [
+        ("Nufuz AI", "Frontend Developer", (2026, 8), None),
         ("Qala Insurance", "Frontend Developer", (2025, 11), (2026, 7)),
         ("Qala Life Insurance", "Frontend Developer", (2024, 7), (2026, 7)),
         ("GoldenPay OJSC", "Frontend Developer", (2024, 2), (2024, 5)),
@@ -146,8 +148,11 @@ def tittle(face: Typeface, size: float):
     return (min(xs) + max(xs)) / 2 * k, (min(ys) + max(ys)) / 2 * k, (max(xs) - min(xs)) / 2 * k
 
 
+NOW = (datetime.date.today().year, datetime.date.today().month)  # where a current role's bar ends
+
+
 def fmt(ym) -> str:
-    return f"{MONTHS[ym[1] - 1]} {ym[0]}"
+    return "PRESENT" if ym is None else f"{MONTHS[ym[1] - 1]} {ym[0]}"
 
 
 _icon_cache: dict[tuple, str] = {}
@@ -237,7 +242,7 @@ def section(t, key) -> Svg:
 def timeline(t) -> Svg:
     roles = CONTENT["roles"]
     start = min(r[2] for r in roles)
-    end = max(r[3] for r in roles)
+    end = max(r[3] or NOW for r in roles)
     total = (end[0] - start[0]) * 12 + end[1] - start[1] + 1
     cx0, cx1 = 300, W - 12
     pm = (cx1 - cx0) / total
@@ -258,8 +263,10 @@ def timeline(t) -> Svg:
         latest = i == 0
         s.text(shape(F.title, company, 20, -.01), 0, y + 30, t.fg)
         mono(s, role.upper(), 0, y + 52, t.fg2, size=12)
-        x0, x1 = mx(a), mx(b, True)
-        mono(s, f"{fmt(a)} — {fmt(b)}", x0, y + 28, t.ink if latest else t.fg2, size=12)
+        x0, x1 = mx(a), mx(b or NOW, True)
+        label = f"{fmt(a)} — {fmt(b)}"
+        fits = x0 + shape(F.mono, label, 12, .1).width <= W
+        mono(s, label, x0 if fits else W, y + 28, t.ink if latest else t.fg2, "start" if fits else "end", 12)
         by = y + 45
         s.line(cx0, by, cx1, by, t.track, sw=2)
         s.add(f'<path d="M{num(x0 + 5)} {by}H{num(x1 - 5)}" stroke="{t.acc if latest else t.fg2}" '
